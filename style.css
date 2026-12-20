@@ -1,0 +1,62 @@
+html {
+    scroll-behavior: smooth;
+}
+
+.tab-section {
+    display: none;
+    animation: fadeIn 0.35s ease-in-out;
+}
+
+.tab-section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.nav-link.active {
+    color: #FBBF24;
+    border-bottom: 2px solid #FBBF24;
+}
+
+.hero-pattern {
+    background-image: linear-gradient(135deg, rgba(11, 31, 58, .92) 0%, rgba(16, 42, 67, .85) 55%, rgba(155, 28, 28, .82) 100%);
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #102A43;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #C81E1E;
+}
+
+.modal-open {
+    overflow: hidden;
+}
+
+.line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    line-clamp: 3;
+}

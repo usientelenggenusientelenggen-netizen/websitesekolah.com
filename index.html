@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SD Inpres Wuyuneri - Kab. Puncak Jaya, Papua Tengah</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Supabase JS Client CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <meta name="description"
+        content="Website resmi SD Inpres Wuyuneri, Distrik Wuyuneri, Kabupaten Puncak Jaya, Papua Tengah.">
+    <meta name="theme-color" content="#0B1F3A">
+    <meta property="og:title" content="SD Inpres Wuyuneri">
+    <meta property="og:description" content="Profil, berita, guru, galeri, PPDB, dan lokasi SD Inpres Wuyuneri.">
+    <meta property="og:type" content="website">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#102A43',
+                            900: '#0B1F3A',
+                            950: '#071426'
+                        },
+                        merah: {
+                            600: '#C81E1E',
+                            700: '#9B1C1C'
+                        },
+                        emas: {
+                            400: '#FBBF24',
+                            500: '#F59E0B',
+                            600: '#D97706'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .tab-section {
+            display: none;
+            animation: fadeIn 0.35s ease-in-out;
+        }
+
+        .tab-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .nav-link.active {
+            color: #FBBF24;
+            border-bottom: 2px solid #FBBF24;
+        }
+
+        .hero-pattern {
+            background-image: linear-gradient(135deg, rgba(11, 31, 58, 0.92) 0%, rgba(16, 42, 67, 0.85) 55%, rgba(155, 28, 28, 0.82) 100%);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #102A43;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C81E1E;
+        }
+    </style>
+</head>
+
+<body class="font-sans bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
+
+    <!-- ==================== HEADER & NAVBAR ==================== -->
+    <header class="bg-navy-900 text-white shadow-lg sticky top-0 z-40">
+        <!-- Top Bar Merah Putih -->
+        <div class="h-1.5 w-full flex">
+            <div class="w-1/2 bg-merah-600"></div>
+            <div class="w-1/2 bg-white"></div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo & Brand -->
+                <button onclick="navigateTo('beranda')"
+                    class="flex items-center gap-3 text-left group focus:outline-none">
+                    <!-- Custom SVG Logo SD Inpres Wuyuneri -->
+                    <div id="navbar-logo"
+                        class="w-12 h-12 sm:w-14 sm:h-14 flex-shrink-0 transition-transform group-hover:scale-105">
+                        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"
+                            class="w-full h-full drop-shadow-md">
+                            <!-- Perisai Luar -->
+                            <path d="M60 6 L108 24 L102 74 C98 96 78 109 60 115 C42 109 22 96 18 74 L12 24 Z"
+                                fill="#0B1F3A" stroke="#FBBF24" stroke-width="5" />
+                            <!-- Garis Dalam Merah Putih -->
+                            <path d="M60 13 L100 28 L95 72 C92 90 75 101 60 107 C45 101 28 90 25 72 L20 28 Z"
+                                fill="#FFFFFF" stroke="#C81E1E" stroke-width="2.5" />
+                            <!-- Langit Biru & Matahari Terbit / Bintang -->
+                            <path d="M23 30 L60 16 L97 30 L94 65 L26 65 Z" fill="#1E3A8A" />
+                            <!-- Bintang Emas -->
+                            <polygon points="60,21 63,29 72,29 65,34 68,42 60,37 52,42 55,34 48,29 57,29"
+                                fill="#FBBF24" />
+                            <!-- Pegunungan Hijau Puncak Jaya -->
+                            <polygon points="24,68 46,42 64,68" fill="#15803D" />
+                            <polygon points="48,68 74,36 96,68" fill="#166534" />
+                            <!-- Puncak Salju/Awan Tipis -->
+                            <polygon points="74,36 67,45 72,44 74,47 77,44 81,45" fill="#F8FAFC" />
+                            <!-- Buku Terbuka -->
+                            <path d="M32 72 Q46 66 60 74 Q74 66 88 72 L88 89 Q74 83 60 91 Q46 83 32 89 Z" fill="#FBBF24"
+                                stroke="#0B1F3A" stroke-width="2" />
+                            <line x1="60" y1="74" x2="60" y2="91" stroke="#0B1F3A" stroke-width="2" />
+                            <path d="M36 77 Q47 73 56 78" fill="none" stroke="#0B1F3A" stroke-width="1.5" />
+                            <path d="M64 78 Q73 73 84 77" fill="none" stroke="#0B1F3A" stroke-width="1.5" />
+                            <!-- Pita Merah -->
+                            <rect x="28" y="92" width="64" height="10" rx="4" fill="#C81E1E" />
+                            <text x="60" y="99.5" text-anchor="middle" font-size="6.5" font-weight="bold" fill="#FFFFFF"
+                                font-family="Inter, sans-serif">WUYUNERI</text>
+                        </svg>
+                    </div>
+                    <div>
+                        <span
+                            class="block text-base sm:text-lg font-extrabold tracking-tight leading-tight text-white">SD
+                            INPRES WUYUNERI</span>
+                        <span class="block text-[11px] sm:text-xs font-medium text-emas-400">Distrik Wuyuneri, Kab.
+                            Puncak Jaya</span>
+                    </div>
+                </button>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-6">
+                    <button onclick="navigateTo('beranda')" data-nav="beranda"
+                        class="nav-link active py-2 text-sm font-semibold text-slate-200 hover:text-emas-400 transition">Beranda</button>
+                    <button onclick="navigateTo('profil')" data-nav="profil"
+                        class="nav-link py-2 text-sm font-semibold text-slate-200 hover:text-emas-400 transition">Profil
+                        Sekolah</button>
+                    <button onclick="navigateTo('akademik')" data-nav="akademik"
+                        class="nav-link py-2 text-sm font-semibold text-slate-200 hover:text-emas-400 transition">Akademik
+                        & Kesiswaan</button>
+                    <button onclick="navigateTo('berita')" data-nav="berita"
+                        class="nav-link py-2 text-sm font-semibold text-slate-200 hover:text-emas-400 transition">Berita
+                        & Galeri</button>
+                    <button onclick="navigateTo('kontak')" data-nav="kontak"
+                        class="nav-link py-2 text-sm font-semibold text-slate-200 hover:text-emas-400 transition">Kontak
+                        & Lokasi</button>
+                    <button onclick="openAdminAction()"
+                        class="ml-2 px-4 py-2 rounded-lg bg-emas-500 hover:bg-emas-400 text-navy-950 font-bold text-sm shadow-md transition flex items-center gap-2">
+                        <i class="fa-solid fa-user-shield"></i>
+                        <span id="nav-admin-label">Admin</span>
+                    </button>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <div class="flex items-center gap-2 lg:hidden">
+                    <button onclick="openAdminAction()"
+                        class="px-3 py-1.5 rounded-lg bg-emas-500 text-navy-950 font-bold text-xs flex items-center gap-1.5">
+                        <i class="fa-solid fa-user-shield"></i> Admin
+                    </button>
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()"
+                        class="p-2 rounded-lg text-slate-200 hover:bg-navy-800 focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-navy-950 border-t border-navy-800 px-4 pt-2 pb-4 space-y-1">
+            <button onclick="navigateTo('beranda'); toggleMobileMenu()" data-nav="beranda"
+                class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-white hover:bg-navy-800">Beranda</button>
+            <button onclick="navigateTo('profil'); toggleMobileMenu()" data-nav="profil"
+                class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-white hover:bg-navy-800">Profil
+                Sekolah</button>
+            <button onclick="navigateTo('akademik'); toggleMobileMenu()" data-nav="akademik"
+                class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-white hover:bg-navy-800">Akademik
+                & Kesiswaan</button>
+            <button onclick="navigateTo('berita'); toggleMobileMenu()" data-nav="berita"
+                class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-white hover:bg-navy-800">Berita
+                & Galeri</button>
+            <button onclick="navigateTo('kontak'); toggleMobileMenu()" data-nav="kontak"
+                class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-semibold text-white hover:bg-navy-800">Kontak
+                & Lokasi</button>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="flex-grow">
+
+        <!-- ==================== 1. BERANDA (HOME) ==================== -->
+        <section id="section-beranda" class="tab-section active">
+            <!-- Hero Banner -->
+            <div class="relative overflow-hidden bg-navy-900">
+                <!-- Ilustrasi Pegunungan Papua Tengah (SVG Background) -->
+                <svg class="absolute inset-0 w-full h-full object-cover opacity-35" viewBox="0 0 1440 600"
+                    preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="1440" height="600" fill="#0B1F3A" />
+                    <circle cx="1150" cy="140" r="70" fill="#FBBF24" opacity="0.25" />
+                    <path d="M0,450 L180,290 L380,410 L620,210 L890,390 L1140,180 L1440,380 L1440,600 L0,600 Z"
+                        fill="#15803D" opacity="0.6" />
+                    <path d="M0,480 L280,320 L520,460 L780,260 L1050,430 L1310,270 L1440,360 L1440,600 L0,600 Z"
+                        fill="#166534" opacity="0.8" />
+                    <path d="M0,530 L340,420 L720,510 L1120,390 L1440,490 L1440,600 L0,600 Z" fill="#0B1F3A" />
+                </svg>
+                <div class="relative hero-pattern">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
+                        <div class="max-w-3xl">
+                            <span
+                                class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-emas-400/40 text-emas-400 text-xs sm:text-sm font-semibold mb-6 backdrop-blur-sm">
+                                <i class="fa-solid fa-mountain-sun"></i> Papua Tengah • Cerdas, Berkarakter & Berbudaya
+                            </span>
+                            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight mb-5">
+                                Selamat Datang di <span class="text-emas-400">SD Inpres Wuyuneri</span>
+                            </h1>
+                            <p id="home-sambutan" class="text-base sm:text-lg text-slate-200 leading-relaxed mb-8">
+                                Mencetak generasi emas Kabupaten Puncak Jaya yang beriman, cerdas, terampil, dan cinta
+                                tanah air dari pegunungan Distrik Wuyuneri, Papua Tengah.
+                            </p>
+                            <div class="flex flex-wrap gap-3 sm:gap-4">
+                                <button onclick="navigateTo('profil')"
+                                    class="px-6 py-3.5 rounded-xl bg-emas-500 hover:bg-emas-400 text-navy-950 font-bold text-sm sm:text-base shadow-lg transition flex items-center gap-2">
+                                    <i class="fa-solid fa-school"></i> Profil Sekolah
+                                </button>
+                                <button onclick="openPPDBModal()"
+                                    class="px-6 py-3.5 rounded-xl bg-merah-600 hover:bg-merah-700 text-white font-bold text-sm sm:text-base shadow-lg transition flex items-center gap-2">
+                                    <i class="fa-solid fa-user-plus"></i> Info PPDB
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistik Singkat -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 relative z-10">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                    <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-md border-t-4 border-navy-900 text-center">
+                        <div
+                            class="w-12 h-12 mx-auto rounded-xl bg-navy-900/10 text-navy-900 flex items-center justify-center text-xl mb-3">
+                            <i class="fa-solid fa-children"></i>
+                        </div>
+                        <div id="stat-siswa" class="text-2xl sm:text-3xl font-extrabold text-navy-900">186</div>
+                        <div class="text-xs sm:text-sm font-medium text-slate-500 mt-1">Siswa Aktif</div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-md border-t-4 border-merah-600 text-center">
+                        <div
+                            class="w-12 h-12 mx-auto rounded-xl bg-merah-600/10 text-merah-600 flex items-center justify-center text-xl mb-3">
+                            <i class="fa-solid fa-chalkboard-user"></i>
+                        </div>
+                        <div id="stat-guru" class="text-2xl sm:text-3xl font-extrabold text-navy-900">12</div>
+                        <div class="text-xs sm:text-sm font-medium text-slate-500 mt-1">Guru & Tendik</div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-md border-t-4 border-emas-500 text-center">
+                        <div
+                            class="w-12 h-12 mx-auto rounded-xl bg-emas-500/15 text-emas-600 flex items-center justify-center text-xl mb-3">
+                            <i class="fa-solid fa-door-open"></i>
+                        </div>
+                        <div id="stat-kelas" class="text-2xl sm:text-3xl font-extrabold text-navy-900">6</div>
+                        <div class="text-xs sm:text-sm font-medium text-slate-500 mt-1">Ruang Kelas</div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-md border-t-4 border-emerald-600 text-center">
+                        <div
+                            class="w-12 h-12 mx-auto rounded-xl bg-emerald-600/10 text-emerald-700 flex items-center justify-center text-xl mb-3">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <div id="stat-akreditasi" class="text-2xl sm:text-3xl font-extrabold text-navy-900">B</div>
+                        <div class="text-xs sm:text-sm font-medium text-slate-500 mt-1">Akreditasi Sekolah</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ringkasan Visi & Misi -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-10">
+                    <div class="text-center max-w-2xl mx-auto mb-8">
+                        <span class="text-xs font-bold uppercase tracking-widest text-merah-600">Komitmen
+                            Pendidikan</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-2">Visi & Misi Sekolah</h2>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-8 items-start">
+                        <div class="bg-navy-900 text-white rounded-2xl p-6 sm:p-8 shadow-md">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div
+                                    class="w-10 h-10 rounded-lg bg-emas-500 text-navy-950 flex items-center justify-center font-bold">
+                                    <i class="fa-solid fa-eye"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-emas-400">Visi</h3>
+                            </div>
+                            <p id="home-visi" class="text-slate-100 leading-relaxed text-sm sm:text-base">
+                                "Terwujudnya Peserta Didik SD Inpres Wuyuneri yang Beriman, Bertaqwa, Cerdas, Terampil,
+                                Mandiri, dan Berwawasan Budaya Papua Tengah."
+                            </p>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 sm:p-8">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div
+                                    class="w-10 h-10 rounded-lg bg-merah-600 text-white flex items-center justify-center font-bold">
+                                    <i class="fa-solid fa-bullseye"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-navy-900">Misi Utama</h3>
+                            </div>
+                            <ul id="home-misi-list" class="space-y-3 text-slate-700 text-sm sm:text-base">
+                                <!-- Diisi oleh JavaScript -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Berita & Pengumuman Terbaru -->
+            <div class="bg-slate-100 py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-merah-600">Informasi
+                                Terkini</span>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-1">Berita & Pengumuman
+                                Terbaru</h2>
+                        </div>
+                        <button onclick="navigateTo('berita')"
+                            class="inline-flex items-center gap-2 text-sm font-bold text-navy-900 hover:text-merah-600 transition">
+                            Lihat Semua Berita <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                    <div id="home-berita-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Diisi oleh JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. PROFIL SEKOLAH ==================== -->
+        <section id="section-profil" class="tab-section py-12 sm:py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+                <!-- Header Section -->
+                <div class="text-center max-w-3xl mx-auto">
+                    <span
+                        class="inline-block px-3 py-1 rounded-full bg-merah-600/10 text-merah-600 text-xs font-bold uppercase tracking-wider mb-3">Profil
+                        Lembaga</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900">Mengenal SD Inpres Wuyuneri</h2>
+                    <p class="text-slate-600 mt-3 text-sm sm:text-base">Sekolah dasar negeri yang berkomitmen
+                        menghadirkan pendidikan dasar berkualitas bagi anak-anak di Distrik Wuyuneri, Kabupaten Puncak
+                        Jaya, Papua Tengah.</p>
+                </div>
+
+                <!-- Sejarah Singkat -->
+                <div
+                    class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-10 grid lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-5">
+                        <div class="rounded-2xl overflow-hidden bg-navy-900 p-8 text-center text-white shadow-inner">
+                            <i class="fa-solid fa-landmark text-5xl text-emas-400 mb-4"></i>
+                            <h3 class="text-xl font-bold mb-2">Identitas Sekolah</h3>
+                            <div
+                                class="text-left text-sm space-y-2.5 mt-5 border-t border-white/15 pt-4 text-slate-200">
+                                <div class="flex justify-between gap-2"><span>Nama:</span><strong class="text-white">SD
+                                        Inpres Wuyuneri</strong></div>
+                                <div class="flex justify-between gap-2"><span>Jenjang:</span><strong
+                                        class="text-white">SD / Negeri</strong></div>
+                                <div class="flex justify-between gap-2"><span>Distrik:</span><strong
+                                        class="text-white">Wuyuneri</strong></div>
+                                <div class="flex justify-between gap-2"><span>Kabupaten:</span><strong
+                                        class="text-white">Puncak Jaya</strong></div>
+                                <div class="flex justify-between gap-2"><span>Provinsi:</span><strong
+                                        class="text-white">Papua Tengah</strong></div>
+                                <div class="flex justify-between gap-2"><span>Akreditasi:</span><strong
+                                        class="text-emas-400" id="profil-akreditasi">B</strong></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-7 space-y-4">
+                        <h3 class="text-2xl font-bold text-navy-900">Sejarah Singkat</h3>
+                        <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                            SD Inpres Wuyuneri didirikan sebagai bagian dari upaya pemerintah untuk memperluas akses
+                            pendidikan dasar di wilayah pegunungan tengah Papua, khususnya di Distrik Wuyuneri,
+                            Kabupaten Puncak Jaya. Kehadiran sekolah ini menjadi tonggak penting bagi masyarakat
+                            setempat dalam menanamkan kemampuan membaca, menulis, berhitung, serta nilai-nilai
+                            kebangsaan sejak usia dini.
+                        </p>
+                        <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                            Dengan semangat gotong royong antara tenaga pendidik, orang tua, komite sekolah, dan
+                            pemerintah daerah, SD Inpres Wuyuneri terus berbenah meningkatkan mutu pembelajaran,
+                            fasilitas sekolah, dan pembinaan karakter peserta didik agar siap bersaing di jenjang
+                            pendidikan berikutnya.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Visi, Misi & Tujuan -->
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-navy-900 text-white rounded-2xl p-6 shadow-md">
+                        <h3 class="text-lg font-bold text-emas-400 mb-3 flex items-center gap-2"><i
+                                class="fa-solid fa-eye"></i> Visi</h3>
+                        <p id="profil-visi" class="text-sm leading-relaxed text-slate-200"></p>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                        <h3 class="text-lg font-bold text-navy-900 mb-3 flex items-center gap-2"><i
+                                class="fa-solid fa-list-check text-merah-600"></i> Misi</h3>
+                        <ul id="profil-misi-list" class="text-sm text-slate-600 space-y-2"></ul>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                        <h3 class="text-lg font-bold text-navy-900 mb-3 flex items-center gap-2"><i
+                                class="fa-solid fa-flag-checkered text-emerald-600"></i> Tujuan Sekolah</h3>
+                        <ul class="text-sm text-slate-600 space-y-2">
+                            <li class="flex gap-2"><i class="fa-solid fa-check text-emerald-600 mt-1"></i> Menjamin
+                                seluruh anak usia sekolah di Wuyuneri mendapat layanan pendidikan dasar.</li>
+                            <li class="flex gap-2"><i class="fa-solid fa-check text-emerald-600 mt-1"></i> Meningkatkan
+                                literasi, numerasi, dan disiplin belajar siswa kelas 1–6.</li>
+                            <li class="flex gap-2"><i class="fa-solid fa-check text-emerald-600 mt-1"></i> Melestarikan
+                                nilai kearifan lokal dan budaya Papua Tengah.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Struktur Organisasi Sekolah -->
+                <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-10">
+                    <div class="text-center mb-10">
+                        <h3 class="text-2xl font-extrabold text-navy-900">Struktur Organisasi Sekolah</h3>
+                        <p class="text-sm text-slate-500 mt-1">Bagan tata kelola SD Inpres Wuyuneri</p>
+                    </div>
+
+                    <div class="flex flex-col items-center space-y-6">
+                        <!-- Level 1: Kepala Sekolah -->
+                        <div
+                            class="bg-navy-900 text-white rounded-2xl px-8 py-4 text-center shadow-lg border-b-4 border-emas-500 w-full max-w-xs">
+                            <div class="text-xs uppercase tracking-wider text-emas-400 font-bold">Pimpinan</div>
+                            <div class="text-lg font-bold mt-1">Kepala Sekolah</div>
+                        </div>
+
+                        <div class="h-6 w-0.5 bg-slate-300 hidden sm:block"></div>
+
+                        <!-- Level 2: Komite & TU -->
+                        <div class="grid sm:grid-cols-2 gap-4 w-full max-w-2xl">
+                            <div class="bg-merah-600 text-white rounded-2xl px-6 py-4 text-center shadow-md">
+                                <div class="text-xs uppercase tracking-wider text-white/80 font-semibold">Mitra
+                                    Pengawasan</div>
+                                <div class="font-bold text-base mt-1">Komite Sekolah</div>
+                            </div>
+                            <div class="bg-navy-800 text-white rounded-2xl px-6 py-4 text-center shadow-md">
+                                <div class="text-xs uppercase tracking-wider text-emas-400 font-semibold">Administrasi
+                                </div>
+                                <div class="font-bold text-base mt-1">Tata Usaha / Operator</div>
+                            </div>
+                        </div>
+
+                        <div class="h-6 w-0.5 bg-slate-300 hidden sm:block"></div>
+
+                        <!-- Level 3: Dewan Guru -->
+                        <div class="w-full">
+                            <div class="text-center text-xs font-bold uppercase tracking-widest text-slate-400 mb-3">
+                                Tenaga Pendidik</div>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+                                <div
+                                    class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-center hover:border-navy-900 transition">
+                                    <i class="fa-solid fa-chalkboard-user text-navy-900 text-lg mb-1"></i>
+                                    <div class="font-bold text-sm text-navy-900">Guru Kelas 1–3</div>
+                                    <div class="text-xs text-slate-500">Kelas Rendah</div>
+                                </div>
+                                <div
+                                    class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-center hover:border-navy-900 transition">
+                                    <i class="fa-solid fa-chalkboard text-navy-900 text-lg mb-1"></i>
+                                    <div class="font-bold text-sm text-navy-900">Guru Kelas 4–6</div>
+                                    <div class="text-xs text-slate-500">Kelas Tinggi</div>
+                                </div>
+                                <div
+                                    class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-center hover:border-navy-900 transition">
+                                    <i class="fa-solid fa-hands-praying text-emerald-700 text-lg mb-1"></i>
+                                    <div class="font-bold text-sm text-navy-900">Guru Agama</div>
+                                    <div class="text-xs text-slate-500">Pendidikan Karakter</div>
+                                </div>
+                                <div
+                                    class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-center hover:border-navy-900 transition">
+                                    <i class="fa-solid fa-futbol text-merah-600 text-lg mb-1"></i>
+                                    <div class="font-bold text-sm text-navy-900">Guru PJOK</div>
+                                    <div class="text-xs text-slate-500">Jasmani & Kesehatan</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. AKADEMIK & KESISWAAN ==================== -->
+        <section id="section-akademik" class="tab-section py-12 sm:py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+                <div class="text-center max-w-3xl mx-auto">
+                    <span
+                        class="inline-block px-3 py-1 rounded-full bg-navy-900/10 text-navy-900 text-xs font-bold uppercase tracking-wider mb-3">Akademik
+                        & Kesiswaan</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900">Guru, Fasilitas & Ekstrakurikuler</h2>
+                </div>
+
+                <!-- Daftar Guru & Staf -->
+                <div>
+                    <h3 class="text-2xl font-bold text-navy-900 mb-6 flex items-center gap-2.5">
+                        <i class="fa-solid fa-users text-merah-600"></i> Daftar Guru & Tenaga Kependidikan
+                    </h3>
+                    <div id="akademik-guru-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                        <!-- Diisi oleh JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Fasilitas Sekolah -->
+                <div>
+                    <h3 class="text-2xl font-bold text-navy-900 mb-6 flex items-center gap-2.5">
+                        <i class="fa-solid fa-building-columns text-emas-600"></i> Fasilitas Sekolah
+                    </h3>
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex gap-4">
+                            <div
+                                class="w-12 h-12 rounded-xl bg-navy-900 text-white flex items-center justify-center text-xl flex-shrink-0">
+                                <i class="fa-solid fa-school"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-navy-900">Ruang Kelas (1–6)</h4>
+                                <p class="text-sm text-slate-600 mt-1">6 ruang belajar yang nyaman dan kondusif untuk
+                                    kegiatan belajar mengajar.</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex gap-4">
+                            <div
+                                class="w-12 h-12 rounded-xl bg-merah-600 text-white flex items-center justify-center text-xl flex-shrink-0">
+                                <i class="fa-solid fa-book-open-reader"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-navy-900">Perpustakaan</h4>
+                                <p class="text-sm text-slate-600 mt-1">Menyediakan buku pelajaran, buku cerita anak, dan
+                                    referensi literasi dasar.</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex gap-4">
+                            <div
+                                class="w-12 h-12 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-xl flex-shrink-0">
+                                <i class="fa-solid fa-flag"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-navy-900">Lapangan Upacara</h4>
+                                <p class="text-sm text-slate-600 mt-1">Area upacara bendera setiap hari Senin serta
+                                    kegiatan olahraga bersama.</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex gap-4">
+                            <div
+                                class="w-12 h-12 rounded-xl bg-rose-600 text-white flex items-center justify-center text-xl flex-shrink-0">
+                                <i class="fa-solid fa-kit-medical"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-navy-900">Ruang UKS</h4>
+                                <p class="text-sm text-slate-600 mt-1">Unit Kesehatan Sekolah untuk pertolongan pertama
+                                    dan pembinaan hidup sehat.</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex gap-4">
+                            <div
+                                class="w-12 h-12 rounded-xl bg-emas-500 text-navy-950 flex items-center justify-center text-xl flex-shrink-0">
+                                <i class="fa-solid fa-person-chalkboard"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-navy-900">Ruang Guru & TU</h4>
+                                <p class="text-sm text-slate-600 mt-1">Pusat koordinasi dewan guru, pelayanan
+                                    administrasi, dan penerimaan tamu.</p>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex gap-4">
+                            <div
+                                class="w-12 h-12 rounded-xl bg-sky-600 text-white flex items-center justify-center text-xl flex-shrink-0">
+                                <i class="fa-solid fa-restroom"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-navy-900">Sanitasi & Air Bersih</h4>
+                                <p class="text-sm text-slate-600 mt-1">Fasilitas MCK terpisah bagi siswa dan guru untuk
+                                    mendukung kesehatan sekolah.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ekstrakurikuler -->
+                <div>
+                    <h3 class="text-2xl font-bold text-navy-900 mb-6 flex items-center gap-2.5">
+                        <i class="fa-solid fa-star text-emerald-600"></i> Ekstrakurikuler
+                    </h3>
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                        <div
+                            class="bg-gradient-to-br from-amber-50 to-amber-100 border border-amber-200 rounded-2xl p-6 text-center">
+                            <i class="fa-solid fa-campground text-3xl text-amber-700 mb-3"></i>
+                            <h4 class="font-bold text-navy-900">Pramuka</h4>
+                            <p class="text-xs text-slate-700 mt-2">Melatih kemandirian, disiplin, dan kerja sama tim.
+                            </p>
+                        </div>
+                        <div
+                            class="bg-gradient-to-br from-red-50 to-red-100 border border-red-200 rounded-2xl p-6 text-center">
+                            <i class="fa-solid fa-futbol text-3xl text-merah-600 mb-3"></i>
+                            <h4 class="font-bold text-navy-900">Olahraga</h4>
+                            <p class="text-xs text-slate-700 mt-2">Sepak bola, bola voli, dan senam kebugaran jasmani.
+                            </p>
+                        </div>
+                        <div
+                            class="bg-gradient-to-br from-emerald-50 to-emerald-100 border border-emerald-200 rounded-2xl p-6 text-center">
+                            <i class="fa-solid fa-music text-3xl text-emerald-700 mb-3"></i>
+                            <h4 class="font-bold text-navy-900">Seni & Budaya Daerah</h4>
+                            <p class="text-xs text-slate-700 mt-2">Tarian tradisional, nyanyian daerah, dan kerajinan
+                                Papua.</p>
+                        </div>
+                        <div
+                            class="bg-gradient-to-br from-blue-50 to-blue-100 border border-blue-200 rounded-2xl p-6 text-center">
+                            <i class="fa-solid fa-hands-praying text-3xl text-navy-900 mb-3"></i>
+                            <h4 class="font-bold text-navy-900">Kegiatan Rohani</h4>
+                            <p class="text-xs text-slate-700 mt-2">Pembinaan iman, moral, dan karakter kasih sesama.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. BERITA & GALERI ==================== -->
+        <section id="section-berita" class="tab-section py-12 sm:py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+                <div class="text-center max-w-3xl mx-auto">
+                    <span
+                        class="inline-block px-3 py-1 rounded-full bg-merah-600/10 text-merah-600 text-xs font-bold uppercase tracking-wider mb-3">Publikasi
+                        Sekolah</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900">Berita, Pengumuman & Galeri</h2>
+                </div>
+
+                <!-- Daftar Berita -->
+                <div>
+                    <h3 class="text-2xl font-bold text-navy-900 mb-6">Semua Berita & Pengumuman</h3>
+                    <div id="all-berita-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Diisi oleh JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Galeri Foto -->
+                <div>
+                    <h3 class="text-2xl font-bold text-navy-900 mb-6">Galeri Kegiatan Sekolah</h3>
+                    <div id="galeri-kegiatan" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                        <div class="group relative rounded-2xl overflow-hidden shadow-md bg-white">
+                            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=85"
+                                alt="Kegiatan Belajar Mengajar"
+                                class="w-full h-56 object-cover group-hover:scale-105 transition duration-300">
+                            <div class="p-4">
+                                <h4 class="font-bold text-navy-900 text-sm">Kegiatan Belajar Mengajar</h4>
+                                <p class="text-xs text-slate-500 mt-1">Suasana pembelajaran aktif di ruang kelas.</p>
+                            </div>
+                        </div>
+                        <div class="group relative rounded-2xl overflow-hidden shadow-md bg-white">
+                            <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=900&q=85"
+                                alt="Upacara Bendera"
+                                class="w-full h-56 object-cover group-hover:scale-105 transition duration-300">
+                            <div class="p-4">
+                                <h4 class="font-bold text-navy-900 text-sm">Upacara Bendera</h4>
+                                <p class="text-xs text-slate-500 mt-1">Upacara rutin dan pembinaan karakter siswa.</p>
+                            </div>
+                        </div>
+                        <div class="group relative rounded-2xl overflow-hidden shadow-md bg-white">
+                            <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=85"
+                                alt="Kegiatan Pramuka"
+                                class="w-full h-56 object-cover group-hover:scale-105 transition duration-300">
+                            <div class="p-4">
+                                <h4 class="font-bold text-navy-900 text-sm">Pramuka & Ekstrakurikuler</h4>
+                                <p class="text-xs text-slate-500 mt-1">Pembinaan kebersamaan, disiplin, dan
+                                    kepemimpinan.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. KONTAK & LOKASI ==================== -->
+        <section id="section-kontak" class="tab-section py-12 sm:py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span
+                        class="inline-block px-3 py-1 rounded-full bg-emas-500/20 text-emas-600 text-xs font-bold uppercase tracking-wider mb-3">Hubungi
+                        Kami</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900">Kontak & Lokasi Sekolah</h2>
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-8">
+                    <!-- Info Kontak -->
+                    <div class="lg:col-span-5 space-y-5">
+                        <div class="bg-navy-900 text-white rounded-3xl p-7 shadow-lg space-y-6">
+                            <h3 class="text-xl font-bold text-emas-400">Informasi Resmi</h3>
+                            <div class="flex gap-4">
+                                <div
+                                    class="w-10 h-10 rounded-lg bg-white/10 text-emas-400 flex items-center justify-center flex-shrink-0">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-slate-300">Alamat</div>
+                                    <div class="font-semibold text-sm">Distrik Wuyuneri, Kabupaten Puncak Jaya, Provinsi
+                                        Papua Tengah</div>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div
+                                    class="w-10 h-10 rounded-lg bg-white/10 text-emas-400 flex items-center justify-center flex-shrink-0">
+                                    <i class="fa-solid fa-clock"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-slate-300">Jam Operasional</div>
+                                    <div class="font-semibold text-sm">Senin – Sabtu, 07.30 – 12.30 WIT</div>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div
+                                    class="w-10 h-10 rounded-lg bg-white/10 text-emas-400 flex items-center justify-center flex-shrink-0">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-slate-300">Email</div>
+                                    <div class="font-semibold text-sm">sdinpres.wuyuneri@example.sch.id</div>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div
+                                    class="w-10 h-10 rounded-lg bg-white/10 text-emas-400 flex items-center justify-center flex-shrink-0">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-slate-300">Telepon</div>
+                                    <div class="font-semibold text-sm">+62 812-0000-0000 (Placeholder)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Form Buku Tamu -->
+                    <div class="lg:col-span-7">
+                        <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-7 sm:p-9">
+                            <h3 class="text-xl font-bold text-navy-900 mb-2">Kirim Pesan / Buku Tamu</h3>
+                            <p class="text-sm text-slate-500 mb-6">Sampaikan pertanyaan, saran, atau informasi seputar
+                                PPDB dan kegiatan sekolah.</p>
+                            <form onsubmit="handleGuestbookSubmit(event)" class="space-y-4">
+                                <div class="grid sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Nama
+                                            Lengkap</label>
+                                        <input type="text" id="gb-nama" required placeholder="Masukkan nama Anda"
+                                            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-navy-900 focus:border-navy-900 outline-none text-sm">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Email / No.
+                                            HP</label>
+                                        <input type="text" id="gb-kontak" required placeholder="Contoh: 0812..."
+                                            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-navy-900 focus:border-navy-900 outline-none text-sm">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Pesan</label>
+                                    <textarea id="gb-pesan" rows="4" required placeholder="Tulis pesan Anda di sini..."
+                                        class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-navy-900 focus:border-navy-900 outline-none text-sm"></textarea>
+                                </div>
+                                <button type="submit"
+                                    class="px-6 py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm transition flex items-center gap-2">
+                                    <i class="fa-solid fa-paper-plane"></i> Kirim Pesan
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Peta Lokasi Puncak Jaya -->
+                <div class="mt-10 bg-white rounded-3xl shadow-sm border border-slate-200 p-4 sm:p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-merah-600">Peta Wilayah</span>
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-navy-900 mt-1">Lokasi Kabupaten Puncak
+                                Jaya</h3>
+                        </div>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Puncak+Jaya+Papua+Tengah"
+                            target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-bold transition">
+                            <i class="fa-solid fa-location-dot text-emas-400"></i> Buka di Google Maps
+                        </a>
+                    </div>
+                    <div class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-100">
+                        <iframe title="Peta Kabupaten Puncak Jaya, Papua Tengah"
+                            src="https://maps.google.com/maps?q=Puncak%20Jaya%2C%20Papua%20Tengah&t=&z=9&ie=UTF8&iwloc=&output=embed"
+                            class="w-full h-[380px] sm:h-[460px]" style="border:0" loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade" allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-navy-950 text-slate-300 pt-12 pb-6 border-t-4 border-emas-500 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-8 border-b border-white/10">
+                <div class="lg:col-span-2 flex items-start gap-4">
+                    <div class="w-14 h-14 flex-shrink-0">
+                        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                            <path d="M60 6 L108 24 L102 74 C98 96 78 109 60 115 C42 109 22 96 18 74 L12 24 Z"
+                                fill="#0B1F3A" stroke="#FBBF24" stroke-width="5" />
+                            <path d="M60 13 L100 28 L95 72 C92 90 75 101 60 107 C45 101 28 90 25 72 L20 28 Z"
+                                fill="#FFFFFF" stroke="#C81E1E" stroke-width="2.5" />
+                            <path d="M23 30 L60 16 L97 30 L94 65 L26 65 Z" fill="#1E3A8A" />
+                            <polygon points="60,21 63,29 72,29 65,34 68,42 60,37 52,42 55,34 48,29 57,29"
+                                fill="#FBBF24" />
+                            <polygon points="24,68 46,42 64,68" fill="#15803D" />
+                            <polygon points="48,68 74,36 96,68" fill="#166534" />
+                            <path d="M32 72 Q46 66 60 74 Q74 66 88 72 L88 89 Q74 83 60 91 Q46 83 32 89 Z" fill="#FBBF24"
+                                stroke="#0B1F3A" stroke-width="2" />
+                            <rect x="28" y="92" width="64" height="10" rx="4" fill="#C81E1E" />
+                            <text x="60" y="99.5" text-anchor="middle" font-size="6.5" font-weight="bold" fill="#FFFFFF"
+                                font-family="Inter, sans-serif">WUYUNERI</text>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-white font-extrabold text-lg">SD Inpres Wuyuneri</h3>
+                        <p class="text-xs text-emas-400 font-semibold mb-2">Distrik Wuyuneri, Kab. Puncak Jaya, Papua
+                            Tengah</p>
+                        <p class="text-xs text-slate-400 leading-relaxed max-w-md">
+                            Berkomitmen mewujudkan pendidikan dasar yang bermutu, inklusif, dan berkarakter bagi
+                            generasi penerus bangsa di tanah Papua Tengah.
+                        </p>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold text-sm mb-3">Navigasi</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><button onclick="navigateTo('beranda')"
+                                class="hover:text-emas-400 transition">Beranda</button></li>
+                        <li><button onclick="navigateTo('profil')" class="hover:text-emas-400 transition">Profil
+                                Sekolah</button></li>
+                        <li><button onclick="navigateTo('akademik')" class="hover:text-emas-400 transition">Akademik &
+                                Kesiswaan</button></li>
+                        <li><button onclick="navigateTo('berita')" class="hover:text-emas-400 transition">Berita &
+                                Galeri</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold text-sm mb-3">Status Sistem</h4>
+                    <div id="footer-db-status"
+                        class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 text-xs font-semibold text-emas-400">
+                        <span class="w-2 h-2 rounded-full bg-emas-400"></span> Mode Lokal / Demo
+                    </div>
+                    <p class="text-[11px] text-slate-500 mt-3">Kelola konten berita, guru, dan profil melalui Panel
+                        Admin.</p>
+                    <div class="flex gap-2 mt-4">
+                        <a href="https://www.facebook.com/search/top?q=SD%20Inpres%20Wuyuneri" target="_blank"
+                            rel="noopener noreferrer"
+                            class="w-8 h-8 rounded-lg bg-blue-600/90 hover:bg-blue-500 text-white flex items-center justify-center"
+                            title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/explore/search/keyword/?q=sd%20inpres%20wuyuneri"
+                            target="_blank" rel="noopener noreferrer"
+                            class="w-8 h-8 rounded-lg bg-pink-600/90 hover:bg-pink-500 text-white flex items-center justify-center"
+                            title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://wa.me/6282299935062" target="_blank" rel="noopener noreferrer"
+                            class="w-8 h-8 rounded-lg bg-emerald-600/90 hover:bg-emerald-500 text-white flex items-center justify-center"
+                            title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="https://www.tiktok.com/search?q=SD%20Inpres%20Wuyuneri" target="_blank"
+                            rel="noopener noreferrer"
+                            class="w-8 h-8 rounded-lg bg-black/60 hover:bg-black text-white flex items-center justify-center"
+                            title="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                        <a href="https://www.youtube.com/results?search_query=SD%20Inpres%20Wuyuneri" target="_blank"
+                            rel="noopener noreferrer"
+                            class="w-8 h-8 rounded-lg bg-red-600/90 hover:bg-red-500 text-white flex items-center justify-center"
+                            title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="pt-6 text-center text-xs text-slate-500">
+                &copy; 2026 SD Inpres Wuyuneri — Kabupaten Puncak Jaya, Papua Tengah.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL: BACA BERITA ==================== -->
+    <div id="modal-berita"
+        class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+            <div class="p-6 sm:p-8">
+                <div class="flex items-start justify-between gap-4 mb-4">
+                    <div>
+                        <span id="mb-tanggal"
+                            class="inline-block px-3 py-1 rounded-full bg-merah-600/10 text-merah-600 text-xs font-bold mb-2"></span>
+                        <h3 id="mb-judul" class="text-xl sm:text-2xl font-extrabold text-navy-900"></h3>
+                    </div>
+                    <button onclick="closeModal('modal-berita')"
+                        class="p-2 rounded-full hover:bg-slate-100 text-slate-500"><i
+                            class="fa-solid fa-xmark text-lg"></i></button>
+                </div>
+                <div class="h-1 w-16 bg-emas-500 rounded-full mb-5"></div>
+                <p id="mb-isi" class="text-slate-700 leading-relaxed text-sm sm:text-base whitespace-pre-line"></p>
+                <div class="mt-8 text-right">
+                    <button onclick="closeModal('modal-berita')"
+                        class="px-5 py-2.5 rounded-xl bg-navy-900 text-white font-bold text-sm hover:bg-navy-800">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: INFO PPDB ==================== -->
+    <div id="modal-ppdb"
+        class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl overflow-hidden">
+            <div class="bg-merah-600 text-white px-6 py-5 flex items-center justify-between">
+                <h3 class="text-lg font-bold"><i class="fa-solid fa-user-plus mr-2"></i> Informasi PPDB</h3>
+                <button onclick="closeModal('modal-ppdb')" class="text-white/80 hover:text-white"><i
+                        class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            <div class="p-6 space-y-4 text-sm text-slate-700">
+                <p>Penerimaan Peserta Didik Baru (PPDB) SD Inpres Wuyuneri terbuka bagi seluruh anak usia sekolah di
+                    Distrik Wuyuneri dan sekitarnya.</p>
+                <ul class="space-y-2 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <li><strong>Usia Minimal:</strong> 6 Tahun (per Juli tahun ajaran berjalan)</li>
+                    <li><strong>Persyaratan:</strong> Fotokopi Akta Kelahiran / Surat Keterangan Lahir, Kartu Keluarga
+                        (KK), dan Pas Foto.</li>
+                    <li><strong>Tempat Pendaftaran:</strong> Ruang Tata Usaha SD Inpres Wuyuneri.</li>
+                </ul>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button onclick="closeModal('modal-ppdb'); navigateTo('kontak')"
+                        class="px-5 py-2.5 rounded-xl bg-navy-900 text-white font-bold text-sm">Hubungi Sekolah</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: LOGIN ADMIN ==================== -->
+    <div id="modal-login"
+        class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl overflow-hidden">
+            <div class="bg-navy-900 text-white px-6 py-5 flex items-center justify-between border-b-4 border-emas-500">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-user-shield text-emas-400 text-xl"></i>
+                    <h3 class="text-lg font-bold">Login Admin Sekolah</h3>
+                </div>
+                <button onclick="closeModal('modal-login')" class="text-slate-300 hover:text-white"><i
+                        class="fa-solid fa-xmark text-xl"></i></button>
+            </div>
+            <form onsubmit="handleAdminLogin(event)" class="p-6 space-y-4">
+                <div id="login-error"
+                    class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Username</label>
+                    <input type="text" id="login-username" required autocomplete="username"
+                        placeholder="Masukkan username admin"
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-navy-900 outline-none text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Password</label>
+                    <input type="password" id="login-password" required autocomplete="current-password"
+                        placeholder="Masukkan password"
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-navy-900 outline-none text-sm">
+                </div>
+                <button type="submit"
+                    class="w-full py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm transition">
+                    Masuk ke Dashboard
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: DASHBOARD ADMIN ==================== -->
+    <div id="modal-admin"
+        class="fixed inset-0 z-50 hidden bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+        <div class="bg-slate-50 rounded-3xl w-full max-w-5xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+            <!-- Admin Header -->
+            <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between border-b-4 border-emas-500">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-gauge-high text-emas-400 text-xl"></i>
+                    <div>
+                        <h3 class="font-bold text-base sm:text-lg leading-tight">Dashboard Admin SD Inpres Wuyuneri</h3>
+                        <p id="admin-mode-badge" class="text-[11px] text-emas-400 font-semibold">Mode: Lokal / Demo</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="handleAdminLogout()"
+                        class="px-3 py-1.5 rounded-lg bg-merah-600 hover:bg-merah-700 text-white text-xs font-bold flex items-center gap-1.5">
+                        <i class="fa-solid fa-right-from-bracket"></i> Keluar
+                    </button>
+                    <button onclick="closeModal('modal-admin')" class="p-2 text-slate-300 hover:text-white"><i
+                            class="fa-solid fa-xmark text-xl"></i></button>
+                </div>
+            </div>
+
+            <!-- Admin Tabs -->
+            <div class="bg-white border-b border-slate-200 px-4 sm:px-6 flex gap-2 overflow-x-auto">
+                <button onclick="switchAdminTab('berita')" data-atab="berita"
+                    class="admin-tab-btn px-4 py-3 text-xs sm:text-sm font-bold border-b-2 border-navy-900 text-navy-900 whitespace-nowrap">Kelola
+                    Berita</button>
+                <button onclick="switchAdminTab('guru')" data-atab="guru"
+                    class="admin-tab-btn px-4 py-3 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-navy-900 whitespace-nowrap">Kelola
+                    Guru & Staf</button>
+                <button onclick="switchAdminTab('profil')" data-atab="profil"
+                    class="admin-tab-btn px-4 py-3 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-navy-900 whitespace-nowrap">Profil
+                    & Statistik</button>
+                <button onclick="switchAdminTab('supabase')" data-atab="supabase"
+                    class="admin-tab-btn px-4 py-3 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-navy-900 whitespace-nowrap"><i
+                        class="fa-solid fa-database mr-1"></i> Pengaturan Supabase</button>
+                <button onclick="switchAdminTab('galeri')" data-atab="galeri"
+                    class="admin-tab-btn px-4 py-3 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-navy-900 whitespace-nowrap">Kelola
+                    Galeri</button>
+            </div>
+
+            <!-- Admin Content Body -->
+            <div class="p-5 sm:p-6 overflow-y-auto flex-grow space-y-6">
+                <!-- TAB 1: KELOLA BERITA -->
+                <div id="atab-berita" class="admin-tab-content space-y-6">
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                        <h4 id="form-berita-title" class="font-bold text-navy-900 mb-4">Tambah Berita / Pengumuman Baru
+                        </h4>
+                        <form onsubmit="saveBerita(event)" class="space-y-3">
+                            <input type="hidden" id="edit-berita-id">
+                            <div class="grid sm:grid-cols-3 gap-3">
+                                <div class="sm:col-span-2">
+                                    <input type="text" id="b-judul" required placeholder="Judul berita atau pengumuman"
+                                        class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-navy-900">
+                                </div>
+                                <div>
+                                    <input type="date" id="b-tanggal" required
+                                        class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-navy-900">
+                                </div>
+                            </div>
+                            <textarea id="b-isi" rows="3" required placeholder="Isi lengkap berita/pengumuman..."
+                                class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-navy-900"></textarea>
+                            <div class="flex gap-2">
+                                <button type="submit"
+                                    class="px-5 py-2 rounded-xl bg-navy-900 text-white text-sm font-bold hover:bg-navy-800">Simpan
+                                    Berita</button>
+                                <button type="button" id="btn-cancel-berita" onclick="resetBeritaForm()"
+                                    class="hidden px-4 py-2 rounded-xl bg-slate-200 text-slate-700 text-sm font-bold">Batal
+                                    Edit</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div id="admin-berita-list" class="space-y-3"></div>
+                </div>
+
+                <!-- TAB 2: KELOLA GURU -->
+                <div id="atab-guru" class="admin-tab-content hidden space-y-6">
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                        <h4 class="font-bold text-navy-900 mb-4">Tambah Data Guru / Staf</h4>
+                        <form onsubmit="saveGuru(event)" class="grid sm:grid-cols-3 gap-3">
+                            <input type="text" id="g-nama" required placeholder="Nama Lengkap Guru / Staf"
+                                class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-navy-900">
+                            <input type="text" id="g-jabatan" required placeholder="Jabatan (Contoh: Guru Kelas 1)"
+                                class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-navy-900">
+                            <input type="file" id="g-foto" required accept="image/jpeg,image/png,image/webp"
+                                class="sm:col-span-2 block w-full text-sm text-slate-600 file:mr-3 file:border-0 file:px-3 file:py-2 file:rounded-lg file:bg-navy-900 file:text-white file:font-bold">
+                            <button type="submit"
+                                class="px-5 py-2 rounded-xl bg-navy-900 text-white text-sm font-bold hover:bg-navy-800">Tambah
+
+                                Guru</button>
+                        </form>
+                    </div>
+                    <div id="admin-guru-list" class="grid sm:grid-cols-2 gap-3"></div>
+                </div>
+
+                <!-- TAB 3: PROFIL & STATISTIK -->
+                <div id="atab-profil" class="admin-tab-content hidden">
+                    <form onsubmit="savePengaturan(event)"
+                        class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                        <h4 class="font-bold text-navy-900">Ubah Teks Sambutan, Visi, Misi & Statistik</h4>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">Teks Sambutan Beranda</label>
+                            <textarea id="p-sambutan" rows="2"
+                                class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">Visi Sekolah</label>
+                            <textarea id="p-visi" rows="2"
+                                class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">Misi Sekolah (pisahkan dengan
+                                baris baru / Enter)</label>
+                            <textarea id="p-misi" rows="4"
+                                class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Jumlah Siswa</label>
+                                <input type="number" id="p-siswa"
+                                    class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Ruang Kelas</label>
+                                <input type="number" id="p-kelas"
+                                    class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 mb-1">Akreditasi</label>
+                                <input type="text" id="p-akreditasi"
+                                    class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                            </div>
+                        </div>
+                        <button type="submit"
+                            class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm">Simpan
+                            Perubahan Profil</button>
+                    </form>
+                </div>
+
+                <!-- TAB 4: PENGATURAN SUPABASE -->
+                <div id="atab-supabase" class="admin-tab-content hidden space-y-5">
+                    <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+                        <h4 class="font-bold text-navy-900">Koneksi Database Supabase</h4>
+                        <p class="text-xs text-slate-600">Masukkan <strong>Project URL</strong> dan <strong>Anon
+                                Key</strong> Supabase Anda agar data tersimpan secara online. Jika dikosongkan, website
+                            tetap berjalan menggunakan penyimpanan lokal browser.</p>
+                        <div class="space-y-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">SUPABASE_URL</label>
+                                <input type="url" id="sb-url" placeholder="https://xxxx.supabase.co"
+                                    class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-mono">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">SUPABASE_ANON_KEY</label>
+                                <input type="text" id="sb-key" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..."
+                                    class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-mono">
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="saveSupabaseConfig()"
+                                class="px-5 py-2.5 rounded-xl bg-navy-900 text-white text-sm font-bold hover:bg-navy-800">Simpan
+                                & Hubungkan</button>
+                            <button onclick="clearSupabaseConfig()"
+                                class="px-4 py-2.5 rounded-xl bg-slate-200 text-slate-700 text-sm font-bold hover:bg-slate-300">Kembali
+
+                                ke Mode Lokal</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-navy-950 text-slate-200 p-5 rounded-2xl space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h4 class="font-bold text-emas-400 text-sm">Skrip SQL Tabel Supabase (Siap Salin)</h4>
+                            <button onclick="copySQL()"
+                                class="px-3 py-1 rounded-lg bg-emas-500 text-navy-950 text-xs font-bold"><i
+                                    class="fa-regular fa-copy mr-1"></i> Salin SQL</button>
+                        </div>
+                        <pre id="sql-script"
+                            class="text-[11px] font-mono bg-black/40 p-4 rounded-xl overflow-x-auto leading-relaxed text-emerald-300">create table berita (
+  id bigint generated by default as identity primary key,
+  judul text not null,
+  tanggal text not null,
+  isi text not null,
+  created_at timestamp with time zone default timezone('utc'::text, now())
+);
+
+create table guru (
+  id bigint generated by default as identity primary key,
+  nama text not null,
+  jabatan text not null
+);
+
+create table pengaturan (
+  id int primary key,
+  sambutan text,
+  visi text,
+  misi text,
+  siswa int default 186,
+  kelas int default 6,
+  akreditasi text default 'B'
+);</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast"
+        class="fixed bottom-5 right-5 z-50 hidden px-5 py-3 rounded-xl bg-navy-900 text-white text-sm font-semibold shadow-xl border-l-4 border-emas-500 transition-all">
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script type="text/plain" id="legacy-inline-script">
+        // Kredensial Admin Bawaan
+        const ADMIN_USER = 'ulla newanakc';
+        const ADMIN_PASS = 'newanakc75';
+
+        // Default Data (Fallback Lokal)
+        const DEFAULT_DATA = {
+            pengaturan: {
+                id: 1,
+                sambutan: 'Mencetak generasi emas Kabupaten Puncak Jaya yang beriman, cerdas, terampil, dan cinta tanah air dari pegunungan Distrik Wuyuneri, Papua Tengah.',
+                visi: '"Terwujudnya Peserta Didik SD Inpres Wuyuneri yang Beriman, Bertaqwa, Cerdas, Terampil, Mandiri, dan Berwawasan Budaya Papua Tengah."',
+                misi: [
+                    'Menyelenggarakan pembelajaran yang aktif, kreatif, efektif, dan menyenangkan.',
+                    'Menanamkan nilai keimanan, disiplin, dan budi pekerti luhur sejak dini.',
+                    'Meningkatkan kemampuan literasi dan numerasi seluruh peserta didik.',
+                    'Melestarikan seni, budaya, dan kearifan lokal masyarakat Puncak Jaya.'
+                ].join('\n'),
+                siswa: 186,
+                kelas: 6,
+                akreditasi: 'B'
+            },
+            berita: [
+                {
+                    id: 1,
+                    judul: 'Pelaksanaan Upacara Bendera & Semangat Awal Semester',
+                    tanggal: '2026-07-14',
+                    isi: 'Seluruh siswa dan dewan guru SD Inpres Wuyuneri mengikuti upacara bendera hari Senin dengan penuh khidmat. Kepala sekolah berpesan agar seluruh siswa meningkatkan kedisiplinan dan semangat belajar.'
+                },
+                {
+                    id: 2,
+                    judul: 'Pendaftaran Peserta Didik Baru (PPDB) Telah Dibuka',
+                    tanggal: '2026-06-20',
+                    isi: 'SD Inpres Wuyuneri mengundang orang tua di Distrik Wuyuneri dan sekitarnya untuk mendaftarkan putra-putrinya pada tahun ajaran baru melalui ruang Tata Usaha sekolah.'
+                },
+                {
+                    id: 3,
+                    judul: 'Kegiatan Senam Pagi & Kebersihan Lingkungan Sekolah',
+                    tanggal: '2026-05-12',
+                    isi: 'Setiap hari Jumat, seluruh warga sekolah melaksanakan kegiatan Jumat Bersih dan senam bersama guna menjaga kesehatan serta kenyamanan lingkungan belajar.'
+                }
+            ],
+            guru: [
+                { id: 1, nama: 'Kepala Sekolah', jabatan: 'Kepala Sekolah' },
+                { id: 2, nama: 'Ulla Newanakc', jabatan: 'Operator / Tata Usaha' },
+                { id: 3, nama: 'Guru Kelas 1', jabatan: 'Wali Kelas I' },
+                { id: 4, nama: 'Guru Kelas 2', jabatan: 'Wali Kelas II' },
+                { id: 5, nama: 'Guru Kelas 3', jabatan: 'Wali Kelas III' },
+                { id: 6, nama: 'Guru Kelas 4', jabatan: 'Wali Kelas IV' },
+                { id: 7, nama: 'Guru Kelas 5', jabatan: 'Wali Kelas V' },
+                { id: 8, nama: 'Guru Kelas 6', jabatan: 'Wali Kelas VI' }
+            ]
+        };
+
+        let state = {
+            pengaturan: {},
+            berita: [],
+            guru: [],
+            isAdminLoggedIn: false,
+            supabaseClient: null,
+            useSupabase: false
+        };
+
+        // Toast Helper (pengganti alert)
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.classList.remove('hidden');
+            setTimeout(() => el.classList.add('hidden'), 3200);
+        }
+
+        // Navigasi SPA
+        function navigateTo(sectionId) {
+            document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
+            const target = document.getElementById('section-' + sectionId);
+            if (target) target.classList.add('active');
+
+            document.querySelectorAll('.nav-link').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.nav === sectionId);
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        function openPPDBModal() {
+            document.getElementById('modal-ppdb').classList.remove('hidden');
+        }
+
+        // Inisialisasi Supabase jika tersimpan di localStorage
+        function initSupabase() {
+            const url = localStorage.getItem('sdiw_sb_url') || '';
+            const key = localStorage.getItem('sdiw_sb_key') || '';
+            document.getElementById('sb-url').value = url;
+            document.getElementById('sb-key').value = key;
+
+            if (url && key && window.supabase) {
+                try {
+                    state.supabaseClient = window.supabase.createClient(url, key);
+                    state.useSupabase = true;
+                } catch (e) {
+                    state.useSupabase = false;
+                }
+            } else {
+                state.supabaseClient = null;
+                state.useSupabase = false;
+            }
+            updateDbBadge();
+        }
+
+        function updateDbBadge() {
+            const badge = document.getElementById('footer-db-status');
+            const adminBadge = document.getElementById('admin-mode-badge');
+            if (state.useSupabase) {
+                badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400"></span> Terhubung: Supabase';
+                badge.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/20 text-xs font-semibold text-emerald-300';
+                adminBadge.textContent = 'Mode: Database Supabase (Online)';
+            } else {
+                badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emas-400"></span> Mode Lokal / Demo';
+                badge.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 text-xs font-semibold text-emas-400';
+                adminBadge.textContent = 'Mode: Lokal / Demo (localStorage)';
+            }
+        }
+
+        // Load Data (Supabase atau LocalStorage)
+        async function loadAllData() {
+            if (state.useSupabase && state.supabaseClient) {
+                try {
+                    const [bRes, gRes, pRes] = await Promise.all([
+                        state.supabaseClient.from('berita').select('*').order('tanggal', { ascending: false }),
+                        state.supabaseClient.from('guru').select('*').order('id', { ascending: true }),
+                        state.supabaseClient.from('pengaturan').select('*').eq('id', 1).maybeSingle()
+                    ]);
+                    if (!bRes.error && bRes.data) state.berita = bRes.data;
+                    if (!gRes.error && gRes.data) state.guru = gRes.data;
+                    if (!pRes.error && pRes.data) state.pengaturan = pRes.data;
+                    else state.pengaturan = { ...DEFAULT_DATA.pengaturan };
+                } catch (err) {
+                    loadLocalData();
+                }
+            } else {
+                loadLocalData();
+            }
+            renderAll();
+        }
+
+        function loadLocalData() {
+            const saved = localStorage.getItem('sdiw_local_data');
+            if (saved) {
+                try {
+                    const parsed = JSON.parse(saved);
+                    state.pengaturan = parsed.pengaturan || { ...DEFAULT_DATA.pengaturan };
+                    state.berita = parsed.berita || [...DEFAULT_DATA.berita];
+                    state.guru = parsed.guru || [...DEFAULT_DATA.guru];
+                    return;
+                } catch (e) { }
+            }
+            state.pengaturan = { ...DEFAULT_DATA.pengaturan };
+            state.berita = [...DEFAULT_DATA.berita];
+            state.guru = [...DEFAULT_DATA.guru];
+        }
+
+        function persistLocalData() {
+            localStorage.setItem('sdiw_local_data', JSON.stringify({
+                pengaturan: state.pengaturan,
+                berita: state.berita,
+                guru: state.guru
+            }));
+        }
+
+        // Render Semua Tampilan
+        function renderAll() {
+            const p = state.pengaturan;
+            document.getElementById('home-sambutan').textContent = p.sambutan;
+            document.getElementById('home-visi').textContent = p.visi;
+            document.getElementById('profil-visi').textContent = p.visi;
+            document.getElementById('stat-siswa').textContent = p.siswa;
+            document.getElementById('stat-guru').textContent = state.guru.length;
+            document.getElementById('stat-kelas').textContent = p.kelas;
+            document.getElementById('stat-akreditasi').textContent = p.akreditasi;
+            document.getElementById('profil-akreditasi').textContent = p.akreditasi;
+
+            const misiArr = (p.misi || '').split('\n').filter(Boolean);
+            const misiHtml = misiArr.map(m => `<li class="flex gap-2.5"><i class="fa-solid fa-circle-check text-merah-600 mt-1 flex-shrink-0"></i><span>${m}</span></li>`).join('');
+            document.getElementById('home-misi-list').innerHTML = misiHtml;
+            document.getElementById('profil-misi-list').innerHTML = misiHtml;
+
+            // Render Berita (Home & All)
+            const beritaCards = state.berita.map(b => `
+                <article class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 flex flex-col justify-between hover:shadow-md transition">
+                    <div>
+                        <span class="inline-block px-2.5 py-1 rounded-full bg-navy-900/10 text-navy-900 text-[11px] font-bold mb-3">
+                            <i class="fa-regular fa-calendar mr-1"></i> ${b.tanggal}
+                        </span>
+                        <h3 class="text-lg font-bold text-navy-900 leading-snug mb-2">${b.judul}</h3>
+                        <p class="text-sm text-slate-600 line-clamp-3">${b.isi}</p>
+                    </div>
+                    <button onclick="openBeritaDetail(${b.id})" class="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-merah-600 hover:text-navy-900 transition">
+                        Baca Selengkapnya <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </article>
+            `).join('') || '<p class="text-sm text-slate-500 col-span-full text-center py-6">Belum ada berita atau pengumuman.</p>';
+
+            document.getElementById('all-berita-grid').innerHTML = beritaCards;
+            document.getElementById('home-berita-grid').innerHTML = state.berita.slice(0, 3).map(b => `
+                <article class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 flex flex-col justify-between hover:shadow-md transition">
+                    <div>
+                        <span class="inline-block px-2.5 py-1 rounded-full bg-merah-600/10 text-merah-600 text-[11px] font-bold mb-3">
+                            <i class="fa-regular fa-calendar mr-1"></i> ${b.tanggal}
+                        </span>
+                        <h3 class="text-lg font-bold text-navy-900 leading-snug mb-2">${b.judul}</h3>
+                        <p class="text-sm text-slate-600 line-clamp-3">${b.isi}</p>
+                    </div>
+                    <button onclick="openBeritaDetail(${b.id})" class="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-navy-900 hover:text-merah-600 transition">
+                        Baca Selengkapnya <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </article>
+            `).join('') || '<p class="text-sm text-slate-500 col-span-full text-center py-6">Belum ada berita.</p>';
+
+            // Render Guru
+            document.getElementById('akademik-guru-grid').innerHTML = state.guru.map(g => `
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 text-center shadow-sm hover:border-navy-900 transition">
+                    <div class="w-16 h-16 mx-auto rounded-full bg-navy-900 text-emas-400 flex items-center justify-center text-2xl mb-3 shadow">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </div>
+                    <h4 class="font-bold text-navy-900 text-sm">${g.nama}</h4>
+                    <p class="text-xs font-medium text-merah-600 mt-1">${g.jabatan}</p>
+                </div>
+            `).join('');
+
+            if (state.isAdminLoggedIn) renderAdminLists();
+        }
+
+        function openBeritaDetail(id) {
+            const b = state.berita.find(item => item.id == id);
+            if (!b) return;
+            document.getElementById('mb-tanggal').textContent = b.tanggal;
+            document.getElementById('mb-judul').textContent = b.judul;
+            document.getElementById('mb-isi').textContent = b.isi;
+            document.getElementById('modal-berita').classList.remove('hidden');
+        }
+
+        function handleGuestbookSubmit(e) {
+            e.preventDefault();
+            showToast('Terima kasih! Pesan Anda telah dikirim ke SD Inpres Wuyuneri.');
+            e.target.reset();
+        }
+
+        // ==================== ADMIN AUTH & DASHBOARD ====================
+        function openAdminAction() {
+            if (state.isAdminLoggedIn) {
+                renderAdminLists();
+                fillProfilForm();
+                document.getElementById('modal-admin').classList.remove('hidden');
+            } else {
+                document.getElementById('login-error').classList.add('hidden');
+                document.getElementById('modal-login').classList.remove('hidden');
+            }
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const u = document.getElementById('login-username').value.trim();
+            const p = document.getElementById('login-password').value;
+            if (u === ADMIN_USER && p === ADMIN_PASS) {
+                state.isAdminLoggedIn = true;
+                document.getElementById('nav-admin-label').textContent = 'Dashboard';
+                closeModal('modal-login');
+                renderAdminLists();
+                fillProfilForm();
+                document.getElementById('modal-admin').classList.remove('hidden');
+                showToast('Selamat datang di Dashboard Admin!');
+                e.target.reset();
+            } else {
+                const err = document.getElementById('login-error');
+                err.textContent = 'Username atau password salah. Silakan coba lagi.';
+                err.classList.remove('hidden');
+            }
+        }
+
+        function handleAdminLogout() {
+            state.isAdminLoggedIn = false;
+            document.getElementById('nav-admin-label').textContent = 'Admin';
+            closeModal('modal-admin');
+            showToast('Anda telah keluar dari mode Admin.');
+        }
+
+        function switchAdminTab(tab) {
+            document.querySelectorAll('.admin-tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById('atab-' + tab).classList.remove('hidden');
+            document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+                const active = btn.dataset.atab === tab;
+                btn.classList.toggle('border-navy-900', active);
+                btn.classList.toggle('text-navy-900', active);
+                btn.classList.toggle('border-transparent', !active);
+                btn.classList.toggle('text-slate-500', !active);
+            });
+        }
+
+        function renderAdminLists() {
+            document.getElementById('admin-berita-list').innerHTML = state.berita.map(b => `
+                <div class="bg-white p-4 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <div class="text-xs text-merah-600 font-bold">${b.tanggal}</div>
+                        <div class="font-bold text-navy-900 text-sm">${b.judul}</div>
+                    </div>
+                    <div class="flex gap-2 flex-shrink-0">
+                        <button onclick="editBerita(${b.id})" class="px-3 py-1.5 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold hover:bg-amber-200">Edit</button>
+                        <button onclick="deleteBerita(${b.id})" class="px-3 py-1.5 rounded-lg bg-red-100 text-red-700 text-xs font-bold hover:bg-red-200">Hapus</button>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('admin-guru-list').innerHTML = state.guru.map(g => `
+                <div class="bg-white p-4 rounded-xl border border-slate-200 flex items-center justify-between gap-3">
+                    <div>
+                        <div class="font-bold text-navy-900 text-sm">${g.nama}</div>
+                        <div class="text-xs text-slate-500">${g.jabatan}</div>
+                    </div>
+                    <button onclick="deleteGuru(${g.id})" class="px-3 py-1.5 rounded-lg bg-red-100 text-red-700 text-xs font-bold hover:bg-red-200">Hapus</button>
+                </div>
+            `).join('');
+        }
+
+        // CRUD Berita
+        async function saveBerita(e) {
+            e.preventDefault();
+            const id = document.getElementById('edit-berita-id').value;
+            const judul = document.getElementById('b-judul').value.trim();
+            const tanggal = document.getElementById('b-tanggal').value;
+            const isi = document.getElementById('b-isi').value.trim();
+
+            if (state.useSupabase && state.supabaseClient) {
+                if (id) {
+                    await state.supabaseClient.from('berita').update({ judul, tanggal, isi }).eq('id', id);
+                } else {
+                    await state.supabaseClient.from('berita').insert([{ judul, tanggal, isi }]);
+                }
+                await loadAllData();
+            } else {
+                if (id) {
+                    const idx = state.berita.findIndex(x => x.id == id);
+                    if (idx !== -1) state.berita[idx] = { ...state.berita[idx], judul, tanggal, isi };
+                } else {
+                    state.berita.unshift({ id: Date.now(), judul, tanggal, isi });
+                }
+                persistLocalData();
+                renderAll();
+            }
+            resetBeritaForm();
+            showToast('Berita berhasil disimpan.');
+        }
+
+        function editBerita(id) {
+            const b = state.berita.find(x => x.id == id);
+            if (!b) return;
+            document.getElementById('edit-berita-id').value = b.id;
+            document.getElementById('b-judul').value = b.judul;
+            document.getElementById('b-tanggal').value = b.tanggal;
+            document.getElementById('b-isi').value = b.isi;
+            document.getElementById('form-berita-title').textContent = 'Edit Berita / Pengumuman';
+            document.getElementById('btn-cancel-berita').classList.remove('hidden');
+        }
+
+        function resetBeritaForm() {
+            document.getElementById('edit-berita-id').value = '';
+            document.getElementById('b-judul').value = '';
+            document.getElementById('b-tanggal').value = new Date().toISOString().split('T')[0];
+            document.getElementById('b-isi').value = '';
+            document.getElementById('form-berita-title').textContent = 'Tambah Berita / Pengumuman Baru';
+            document.getElementById('btn-cancel-berita').classList.add('hidden');
+        }
+
+        async function deleteBerita(id) {
+            if (state.useSupabase && state.supabaseClient) {
+                await state.supabaseClient.from('berita').delete().eq('id', id);
+                await loadAllData();
+            } else {
+                state.berita = state.berita.filter(x => x.id != id);
+                persistLocalData();
+                renderAll();
+            }
+            showToast('Berita telah dihapus.');
+        }
+
+        // CRUD Guru
+        async function saveGuru(e) {
+            e.preventDefault();
+            const nama = document.getElementById('g-nama').value.trim();
+            const jabatan = document.getElementById('g-jabatan').value.trim();
+            const foto = document.getElementById('g-foto').files[0];
+            if (state.useSupabase && state.supabaseClient) {
+                const formData = new FormData();
+                formData.append('file', foto);
+                const { data, error } = await state.supabaseClient.storage.from('guru_fotos').upload(`public/${foto.name}`, foto);
+                if (data) {
+                    const fotoUrl = `https://your-supabase-url.supabase.co/storage/v1/object/public/guru_fotos/${data.path}`;
+                    await state.supabaseClient.from('guru').insert([{ nama, jabatan, foto: fotoUrl }]);
+                    await loadAllData();
+                }
+            } else {
+                state.guru.push({ id: Date.now(), nama, jabatan, foto });
+                persistLocalData();
+                renderAll();
+            }
+            e.target.reset();
+            showToast('Data guru berhasil ditambahkan.');
+        }
+
+        async function deleteGuru(id) {
+            if (state.useSupabase && state.supabaseClient) {
+                await state.supabaseClient.from('guru').delete().eq('id', id);
+                await loadAllData();
+            } else {
+                state.guru = state.guru.filter(x => x.id != id);
+                persistLocalData();
+                renderAll();
+            }
+            showToast('Data guru dihapus.');
+        }
+
+        // Profil & Statistik
+        function fillProfilForm() {
+            const p = state.pengaturan;
+            document.getElementById('p-sambutan').value = p.sambutan || '';
+            document.getElementById('p-visi').value = p.visi || '';
+            document.getElementById('p-misi').value = p.misi || '';
+            document.getElementById('p-siswa').value = p.siswa || 0;
+            document.getElementById('p-kelas').value = p.kelas || 6;
+            document.getElementById('p-akreditasi').value = p.akreditasi || 'B';
+        }
+
+        async function savePengaturan(e) {
+            e.preventDefault();
+            const payload = {
+                id: 1,
+                sambutan: document.getElementById('p-sambutan').value.trim(),
+                visi: document.getElementById('p-visi').value.trim(),
+                misi: document.getElementById('p-misi').value.trim(),
+                siswa: parseInt(document.getElementById('p-siswa').value) || 0,
+                kelas: parseInt(document.getElementById('p-kelas').value) || 6,
+                akreditasi: document.getElementById('p-akreditasi').value.trim() || 'B'
+            };
+            if (state.useSupabase && state.supabaseClient) {
+                await state.supabaseClient.from('pengaturan').upsert(payload);
+                await loadAllData();
+            } else {
+                state.pengaturan = payload;
+                persistLocalData();
+                renderAll();
+            }
+            showToast('Profil & statistik sekolah berhasil diperbarui.');
+        }
+
+        // Supabase Config Save/Clear
+        async function saveSupabaseConfig() {
+            const url = document.getElementById('sb-url').value.trim();
+            const key = document.getElementById('sb-key').value.trim();
+            localStorage.setItem('sdiw_sb_url', url);
+            localStorage.setItem('sdiw_sb_key', key);
+            initSupabase();
+            await loadAllData();
+            showToast(state.useSupabase ? 'Terhubung ke Supabase!' : 'Mode Lokal diaktifkan.');
+        }
+
+        async function clearSupabaseConfig() {
+            localStorage.removeItem('sdiw_sb_url');
+            localStorage.removeItem('sdiw_sb_key');
+            document.getElementById('sb-url').value = '';
+            document.getElementById('sb-key').value = '';
+            initSupabase();
+            await loadAllData();
+            showToast('Kembali ke mode lokal.');
+        }
+
+        function copySQL() {
+            const text = document.getElementById('sql-script').textContent;
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast('Skrip SQL berhasil disalin!');
+        }
+
+        // Start App
+        window.onload = function () {
+            document.getElementById('b-tanggal').value = new Date().toISOString().split('T')[0];
+            initSupabase();
+            loadAllData();
+        };
+    </script>
+    <script src="supabase-config.js"></script>
+    <script src="script.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
